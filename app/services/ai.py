@@ -124,7 +124,18 @@ def _reply_from_claude(system: str, history: list[dict]) -> str | None:
     return text or None
 
 
-def generate_reply(history: list[dict]) -> str:
+WEB_CONTACT_ASK = (
+    "\n\nWEBSITE CHAT: You don't know who this visitor is. When they show interest in working with "
+    "IMADI Tech, ask about pricing, or want a demo, ask once for their email address or WhatsApp number "
+    "so Maria can follow up personally. Ask naturally, in one short sentence, and only once."
+)
+WEB_CONTACT_KNOWN = (
+    "\n\nWEBSITE CHAT: The visitor has already shared their contact details. Don't ask for them again. "
+    "If they just shared them, thank them and say Maria will reach out soon."
+)
+
+
+def generate_reply(history: list[dict], channel: str = "whatsapp", contact_known: bool = False) -> str:
     recent_history = history[-6:]
     latest_text = recent_history[-1].get("content", "") if recent_history else ""
     language = detect_language(latest_text)
@@ -150,6 +161,8 @@ def generate_reply(history: list[dict]) -> str:
         + "\n\nVERIFIED IMADI TECH KNOWLEDGE:\n"
         + knowledge
     )
+    if channel == "web":
+        system += WEB_CONTACT_KNOWN if contact_known else WEB_CONTACT_ASK
 
     # Live servers use Claude (set ANTHROPIC_API_KEY). Without a key, fall back to a
     # local Ollama model for development on your own computer.

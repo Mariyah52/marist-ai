@@ -65,3 +65,14 @@ The portfolio's chat box (`assets/marist-chat.js`) calls it. To switch it on:
 2. Put the server's URL in the portfolio's `assets/marist-chat.js` (`window.MARIST_API_URL`).
 
 Each visitor can send `CHAT_RATE_LIMIT` messages per `CHAT_RATE_WINDOW_SECONDS` (default 20 per 10 minutes).
+
+## Leads in Google Sheets
+
+Every conversation (website chat, voice and WhatsApp) is written to a Google Sheet, one row per
+person: channel, WhatsApp number, email, name, number of messages, what they're interested in,
+their latest message and Marist's reply. On the website chat, Marist asks once for an email or
+WhatsApp number when the visitor shows interest.
+
+1. Create a Google Sheet. Open **Extensions → Apps Script**, paste `google-sheet/Code.gs`, and change `SECRET`.
+2. **Deploy → New deployment → Web app**: Execute as *Me*, Who has access *Anyone*. Copy the web app URL.
+3. On Render, add `SHEET_WEBHOOK_URL` (that URL) and `SHEET_WEBHOOK_KEY` (the same SECRET). Do the same on the `marist_bot` service.

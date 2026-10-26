@@ -12,6 +12,9 @@ from app.services.analysis import save_opportunity
 from app.services.whatsapp import send_text
 from app.models import Message
 from app.services.language import detect_language
+from app.services.conversation import inbound_texts
+from app.services.analysis import infer_category
+from app.services.sheets import log_turn, find_email
 
 router = APIRouter(tags=["whatsapp"])
 
@@ -55,6 +58,10 @@ async def receive_webhook(request: Request, db: Session = Depends(get_db)):
         save_opportunity(db, conversation, text, reply)
         db.commit()
         send_text(phone, reply)
+        said = inbound_texts(db, conversation.id)
+        name = ((value.get("contacts") or [{}])[0].get("profile") or {}).get("name", "")
+        log_turn(conversation=f"wa:{phone}", channel="WhatsApp", message=text, reply=reply,
+                 whatsapp="+" + phone, email=find_email(said), name=name, interest=infer_category(" ".join(said)) or "")
         return {"status":"ok"}
     except (KeyError, IndexError, TypeError):
         return {"status":"ignored"}

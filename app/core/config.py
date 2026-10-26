@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     whatsapp_graph_version: str = "v23.0"
     marist_admin_number: str = ""
     admin_api_key: str = ""
+    sheet_webhook_url: str = ""
+    sheet_webhook_key: str = ""
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
 settings = Settings()

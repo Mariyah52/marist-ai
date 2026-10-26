@@ -17,3 +17,10 @@ def recent_history(db: Session, conversation_id: int, limit=12):
     rows = db.scalars(select(Message).where(Message.conversation_id == conversation_id).order_by(Message.created_at.desc()).limit(limit)).all()
     rows.reverse()
     return [{"role": "user" if m.direction == "inbound" else "assistant", "content": m.content} for m in rows]
+
+
+def inbound_texts(db: Session, conversation_id: int) -> list[str]:
+    """Everything the visitor has typed in this conversation, oldest first."""
+    rows = db.scalars(select(Message.content).where(Message.conversation_id == conversation_id,
+                                                    Message.direction == "inbound").order_by(Message.created_at)).all()
+    return list(rows)
