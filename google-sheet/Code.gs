@@ -46,6 +46,31 @@ function doPost(e) {
         safe_(d.message), safe_(d.reply)
       ]]);
     }
+    // Notify Maria for website form submissions; the sheet remains the source of record.
+    if (d.channel === 'Website enquiry') {
+      try {
+        MailApp.sendEmail({
+          to: 'maria@imadi.tech',
+          subject: 'New project enquiry from IMADI Tech website',
+          body: [
+            'A new project enquiry was submitted on imadi.tech.',
+            '',
+            'Name: ' + (d.name || ''),
+            'Email: ' + (d.email || ''),
+            'Service: ' + (d.interest || ''),
+            '',
+            'Project details:',
+            (d.message || ''),
+            '',
+            'Open the IMADI Tech leads sheet to review this enquiry.'
+          ].join('\\n'),
+          replyTo: d.email || undefined,
+          name: 'IMADI Tech website'
+        });
+      } catch (mailErr) {
+        console.error('Website enquiry email notification failed:', mailErr);
+      }
+    }
   } finally {
     lock.releaseLock();
   }
