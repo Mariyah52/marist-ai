@@ -31,7 +31,7 @@ def submit_website_enquiry(payload: WebsiteEnquiry, request: Request, db: Sessio
 
     name, email = payload.name.strip(), payload.email.strip().lower()
     service, message = payload.service.strip(), payload.message.strip()
-    if not name or not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
+    if not name or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
         raise HTTPException(status_code=422, detail="Please enter a valid name and email address.")
     if not service or not message:
         raise HTTPException(status_code=422, detail="Please complete the required enquiry fields.")
@@ -50,8 +50,8 @@ def submit_website_enquiry(payload: WebsiteEnquiry, request: Request, db: Sessio
     db.add(conversation)
     db.flush()
     details = (
-        f"Website project enquiry\\nName: {name}\\nEmail: {email}\\n"
-        f"Service: {service}\\nBudget: {payload.budget.strip() or 'Not specified'}\\n"
+        f"Website project enquiry\nName: {name}\nEmail: {email}\n"
+        f"Service: {service}\nBudget: {payload.budget.strip() or 'Not specified'}\n"
         f"Project details: {message}"
     )
     db.add(Message(conversation_id=conversation.id, direction="inbound",
