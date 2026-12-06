@@ -63,7 +63,7 @@ function doPost(e) {
             (d.message || ''),
             '',
             'Open the IMADI Tech leads sheet to review this enquiry.'
-          ].join('\\n'),
+          ].join('\n'),
           replyTo: d.email || undefined,
           name: 'IMADI Tech website'
         });
