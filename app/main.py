@@ -8,7 +8,7 @@ from app.api.health import router as health_router
 from app.api.voice import router as voice_router
 from app.api.webhook import router as webhook_router
 from app.api.admin import router as admin_router
-from app.api.chat import router as chat_router
+from app.api.chat import router as chat_router\nfrom app.api.contact import router as contact_router
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Marist AI Technology Consultant", version="0.1.0")
@@ -16,7 +16,7 @@ app.include_router(health_router)
 app.include_router(voice_router)
 app.include_router(webhook_router)
 app.include_router(admin_router)
-app.include_router(chat_router)
+app.include_router(chat_router)\napp.include_router(contact_router)
 # Lets the portfolio website (a different domain) call /api/chat/turn.
 app.add_middleware(
     CORSMiddleware,
